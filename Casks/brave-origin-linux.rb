@@ -2,8 +2,7 @@ cask "brave-origin-linux" do
   version "1.94.117"
   sha256 "c821c649fc17d451764a771d2b5da5e00515c4d531fdf4896548ca86da3b531e"
 
-  url "https://github.com/brave/brave-browser/releases/download/v#{version}/brave-origin-#{version}-linux-amd64.zip",
-      verified: "github.com/brave/brave-browser/"
+  url "https://github.com/brave/brave-browser/releases/download/v#{version}/brave-origin-#{version}-linux-amd64.zip"
   name "Brave Origin"
   desc "Minimalist version of the Brave browser"
   homepage "https://brave.com/origin/"
@@ -19,17 +18,17 @@ cask "brave-origin-linux" do
   artifact "product_logo_256.png",
            target: "#{Dir.home}/.local/share/icons/brave-origin.png"
 
-  preflight do
-    FileUtils.mkdir_p("#{Dir.home}/.local/share/applications")
-    FileUtils.mkdir_p("#{Dir.home}/.local/share/icons")
+  preflight_steps do
+    mkdir_p ".local/share/applications", base: :home
+    mkdir_p ".local/share/icons", base: :home
 
-    File.write("#{staged_path}/brave-origin.desktop", <<~EOS)
+    write_file "brave-origin.desktop", <<~EOS
       [Desktop Entry]
       Version=1.0
       Name=Brave Origin
       GenericName=Web Browser
       Comment=Minimalist privacy-focused browser from Brave
-      Exec=#{HOMEBREW_PREFIX}/bin/brave-origin %U
+      Exec={{HOMEBREW_PREFIX}}/bin/brave-origin %U
       Terminal=false
       Icon=brave-origin
       Type=Application
@@ -41,17 +40,18 @@ cask "brave-origin-linux" do
 
       [Desktop Action new-window]
       Name=New Window
-      Exec=#{HOMEBREW_PREFIX}/bin/brave-origin
+      Exec={{HOMEBREW_PREFIX}}/bin/brave-origin
 
       [Desktop Action new-private-window]
       Name=New Incognito Window
-      Exec=#{HOMEBREW_PREFIX}/bin/brave-origin --incognito
+      Exec={{HOMEBREW_PREFIX}}/bin/brave-origin --incognito
     EOS
   end
 
-  postflight do
-    sandbox = "#{staged_path}/chrome-sandbox"
-    FileUtils.chmod(04755, sandbox) if File.exist?(sandbox)
+  postflight_steps do
+    if_path_exists "chrome-sandbox" do
+      set_permissions "chrome-sandbox", "4755"
+    end
   end
 
   zap trash: [
