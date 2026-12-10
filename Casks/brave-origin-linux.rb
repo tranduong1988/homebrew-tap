@@ -1,6 +1,6 @@
 cask "brave-origin-linux" do
-  version "1.94.117"
-  sha256 "c821c649fc17d451764a771d2b5da5e00515c4d531fdf4896548ca86da3b531e"
+  version "1.101.63"
+  sha256 "b7548bab2bc0d191f11d6e5d6623e2005d35d21db791c4c851ae00815331941e"
 
   url "https://github.com/brave/brave-browser/releases/download/v#{version}/brave-origin-#{version}-linux-amd64.zip"
   name "Brave Origin"
